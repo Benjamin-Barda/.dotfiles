@@ -9,7 +9,7 @@ Personal .dotfiles meant to be managed with stow.
 | `tmux` | tmux and the `tmux-sessionizer` script |
 | `nvim` | Neovim config and AppImage |
 | `opencode` | OpenCode skills |
-| `i3`, `x11`, `picom`, `polybar`, `rofi`, `kitty`, `dunst` | i3 desktop, see below |
+| `i3`, `x11`, `picom`, `polybar`, `rofi`, `kitty`, `dunst`, `gtk` | i3 desktop, see below |
 | `install` | Install scripts (not a stow package) |
 
 ## Shell
@@ -27,7 +27,8 @@ Catppuccin Mocha, for X11. Needs the JetBrainsMono Nerd Font.
 
 ```bash
 ./install/i3.sh
-stow --no-folding i3 x11 picom polybar rofi kitty dunst
+./install/i3lock-color.sh   # lock screen, optional: plain i3lock is the fallback
+stow --no-folding i3 x11 picom polybar rofi kitty dunst gtk
 ```
 
 Then pick **i3** from the gear icon on the login screen. To undo the links, run the
