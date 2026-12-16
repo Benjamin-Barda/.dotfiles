@@ -60,6 +60,20 @@ if command -v fzf >/dev/null; then
   command -v batcat >/dev/null && export FZF_CTRL_T_OPTS="--preview 'batcat --color=always --style=numbers --line-range=:200 {}'"
 fi
 
+# ---------- copy <file>: put a file's content on the clipboard ----------
+copy() {
+  if [ $# -ne 1 ]; then echo "Usage: copy <file>" >&2; return 2; fi
+  if [ ! -f "$1" ]; then echo "copy: not a file: $1" >&2; return 1; fi
+  if [ ! -r "$1" ]; then echo "copy: cannot read: $1" >&2; return 1; fi
+  if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-copy >/dev/null; then
+    wl-copy < "$1"
+  elif command -v xclip >/dev/null; then
+    xclip -selection clipboard -in < "$1" >/dev/null 2>&1
+  else
+    echo "copy: install xclip or wl-clipboard first" >&2; return 1
+  fi && echo "Copied $1" || { echo "copy: failed" >&2; return 1; }
+}
+
 # ---------- Prompt (keep last) ----------
 command -v starship >/dev/null && eval "$(starship init bash)"
 
