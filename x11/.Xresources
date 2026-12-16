@@ -1,0 +1,8 @@
+! Read at login by X11 sessions such as i3. GNOME on Wayland sets its own scaling.
+! 120 = 125%, the same as GNOME on the 1920x1200 laptop panel. 96 = 100%, 144 = 150%.
+Xft.dpi: 120
+Xft.antialias: 1
+Xft.hinting: 1
+Xft.hintstyle: hintslight
+Xcursor.theme: Yaru
+Xcursor.size: 30

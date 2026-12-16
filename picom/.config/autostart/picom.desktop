@@ -1,0 +1,5 @@
+[Desktop Entry]
+# Hides the system-wide autostart entry, if any: i3 starts picom itself
+Type=Application
+Name=picom
+Hidden=true

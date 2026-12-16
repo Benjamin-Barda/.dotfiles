@@ -1,0 +1,43 @@
+* {
+  base: #1e1e2ee6;
+  surface: #313244;
+  text: #cdd6f4;
+  subtext: #a6adc8;
+  mauve: #cba6f7;
+  crust: #11111b;
+  red: #f38ba8;
+
+  font: "JetBrainsMono Nerd Font 11";
+  background-color: transparent;
+  text-color: @text;
+}
+
+window {
+  width: 36em;
+  background-color: @base;
+  border: 2px;
+  border-color: @mauve;
+  border-radius: 12px;
+  padding: 1em;
+}
+
+mainbox { spacing: 0.8em; }
+
+inputbar {
+  background-color: @surface;
+  border-radius: 8px;
+  padding: 0.6em 0.9em;
+  spacing: 0.7em;
+  children: [ prompt, entry ];
+}
+prompt { text-color: @mauve; }
+entry { placeholder: "Search"; placeholder-color: @subtext; }
+
+listview { lines: 8; columns: 1; spacing: 0.2em; scrollbar: false; fixed-height: false; }
+
+element { padding: 0.5em 0.8em; spacing: 0.8em; border-radius: 8px; }
+element selected { background-color: @mauve; }
+element urgent { text-color: @red; }
+element-icon { size: 1.5em; background-color: transparent; }
+element-text { background-color: transparent; text-color: @text; vertical-align: 0.5; }
+element-text selected { text-color: @crust; }
