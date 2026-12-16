@@ -38,6 +38,9 @@ exec --no-startup-id lxpolkit
 # Notifications
 exec --no-startup-id dunst
 
+# Clipboard history
+exec --no-startup-id ~/.config/copyq/launch.sh
+
 # Wallpaper, window effects, top bar, touchpad, keyboard
 exec_always --no-startup-id feh --no-fehbg --bg-fill ~/.config/i3/wallpaper.png
 exec_always --no-startup-id ~/.config/picom/launch.sh
@@ -84,6 +87,10 @@ bindsym $mod+Shift+q kill
 ## Alt+Tab | Switch to an open window
 bindsym $mod+d exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec --no-startup-id rofi -show window
+
+# clipboard history, with images
+## Win+V | Clipboard history: Enter pastes, Delete removes
+bindsym Mod4+v exec --no-startup-id copyq toggle
 
 # Shortcut list. It is built from the "## keys | description" lines in this file,
 # so add one above any new shortcut. On the Italian layout ? is Shift+apostrophe.
@@ -247,6 +254,7 @@ client.urgent           #f38ba8 #f38ba8 #1e1e2e #f38ba8 #f38ba8
 client.background       #1e1e2e
 
 # Dialogs and small tools float in the middle
+for_window [class="(?i)copyq"] floating enable, move position center
 for_window [window_type="dialog"] floating enable, move position center
 for_window [window_role="pop-up"] floating enable, move position center
 for_window [class="(?i)pavucontrol"] floating enable, move position center
