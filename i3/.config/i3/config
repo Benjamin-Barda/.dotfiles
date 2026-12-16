@@ -34,11 +34,12 @@ exec --no-startup-id lxpolkit
 # Notifications
 exec --no-startup-id dunst
 
-# Wallpaper, window effects, top bar, touchpad
+# Wallpaper, window effects, top bar, touchpad, keyboard
 exec_always --no-startup-id feh --no-fehbg --bg-fill ~/.config/i3/wallpaper.png
 exec_always --no-startup-id ~/.config/picom/launch.sh
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec_always --no-startup-id ~/.config/i3/touchpad.sh
+exec --no-startup-id ~/.config/i3/keyboard.sh
 
 # Split new windows along the longer side of the focused one
 exec --no-startup-id autotiling

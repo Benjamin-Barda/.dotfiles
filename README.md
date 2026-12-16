@@ -2,6 +2,25 @@
 
 Personal .dotfiles meant to be managed with stow.
 
+| Folder | What it sets up |
+|---|---|
+| `bash` | Shell: history, completion, aliases (`.bashrc.d/modern.sh`) |
+| `starship` | Prompt |
+| `tmux` | tmux and the `tmux-sessionizer` script |
+| `nvim` | Neovim config and AppImage |
+| `opencode` | OpenCode skills |
+| `i3`, `x11`, `picom`, `polybar`, `rofi`, `kitty`, `dunst` | i3 desktop, see below |
+| `install` | Install scripts (not a stow package) |
+
+## Shell
+
+```bash
+./install/create_env.sh
+stow --no-folding bash starship
+```
+
+On a new machine, move the default `~/.bashrc` out of the way first.
+
 ## i3 desktop
 
 Catppuccin Mocha, for X11. Needs the JetBrainsMono Nerd Font.
