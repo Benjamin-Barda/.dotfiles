@@ -92,6 +92,10 @@ bindsym $mod+Tab exec --no-startup-id rofi -show window
 ## Win+V | Clipboard history: Enter pastes, Delete removes
 bindsym Mod4+v exec --no-startup-id copyq toggle
 
+# GNOME Settings refuses to open outside GNOME unless told otherwise
+## Alt+Shift+S | Settings
+bindsym $mod+Shift+s exec --no-startup-id env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
+
 # Shortcut list. It is built from the "## keys | description" lines in this file,
 # so add one above any new shortcut. On the Italian layout ? is Shift+apostrophe.
 ## Alt+? | Show this list (Windows key+? works too)
